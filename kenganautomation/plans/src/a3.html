@@ -1,0 +1,351 @@
+
+<!-- PART 3 DIVIDER -->
+<section class="section">
+  <div class="band" style="padding:14mm 9mm 12mm">
+    <p class="eyebrow">Part 3</p>
+    <h2>WhatsApp &amp; AI</h2>
+    <p>Put your automations where your customers already are, and give them an assistant that answers from your own information.</p>
+  </div>
+  <p class="lede">Everything so far ran on email and Google tools, which cost nothing per message. This part moves your automations onto WhatsApp itself, and adds an AI assistant. Both cost money per message or per conversation, so the first lesson of each module is deciding whether it's worth it for you yet.</p>
+</section>
+
+<!-- MODULE 11 -->
+<section class="section">
+  <div class="band">
+    <p class="eyebrow">Module 11</p>
+    <h2>The WhatsApp Business Platform</h2>
+    <p>The Platform lets software send and receive WhatsApp messages. It's powerful, it has rules, and it costs money per message.</p>
+  </div>
+
+  <div class="lesson-head"><span class="num">11.1</span><h3>App or Platform — decide first</h3></div>
+  <table class="plain">
+    <thead><tr><th></th><th>WhatsApp Business app</th><th>WhatsApp Business Platform</th></tr></thead>
+    <tbody>
+      <tr><td>Who sends</td><td>A person on a phone</td><td>Your software — n8n, a chatbot</td></tr>
+      <tr><td>Cost</td><td>Free</td><td>Meta charges per message, by category</td></tr>
+      <tr><td>Automation</td><td>Greeting, away and quick replies</td><td>Anything: reminders, follow-ups, an AI assistant</td></tr>
+      <tr><td>Set-up</td><td>Minutes</td><td>A Meta business account, business verification, a phone number and approved templates — usually a few days</td></tr>
+    </tbody>
+  </table>
+  <p><b>Stay on the app</b> if your Module 7–10 workflows already work by email or by sending you ready-made wa.me links. <b>Move to the Platform</b> when you need messages to go out without anyone tapping send — reminders at volume, after-hours replies, or an AI assistant on WhatsApp.</p>
+
+  <div class="lesson-head"><span class="num">11.2</span><h3>The rules you must know</h3></div>
+  <ul>
+    <li><b>The 24-hour window.</b> When a customer messages you, you can reply freely for 24 hours. Outside that window you may only send pre-approved <b>message templates</b>.</li>
+    <li><b>Template categories.</b> <b>Marketing</b> — promotions, offers, re-engagement; needs the customer's consent. <b>Utility</b> — confirmations, reminders, order and payment updates about something the customer started. <b>Authentication</b> — one-time codes.</li>
+    <li><b>Opt-in.</b> You need the customer's permission before you message them on the Platform. A form with a consent tick-box (Module 13) is the cleanest record.</li>
+    <li><b>Quality.</b> If many people block or report your messages, Meta can restrict your number. Only send what people asked for.</li>
+  </ul>
+
+  <div class="lesson-head"><span class="num">11.3</span><h3>What it costs</h3></div>
+  <table class="plain">
+    <thead><tr><th>Category</th><th class="n">Approx. rate per message, South Africa</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><td>Marketing</td><td class="n">US$0.038</td><td>Specials, "we miss you", new services</td></tr>
+      <tr><td>Utility</td><td class="n">US$0.008</td><td>Booking reminders, payment reminders, order updates</td></tr>
+      <tr><td>Authentication</td><td class="n">US$0.008</td><td>Login or verification codes</td></tr>
+    </tbody>
+  </table>
+  <p class="note">From third-party listings of Meta's mid-2026 South African rate card, billed in US dollars plus VAT. Reports say Meta charges for service replies inside the 24-hour window too from 1 October 2026. A provider may add its own fee. Check Meta's current pricing page before you budget.</p>
+  <div class="card"><p class="label">Worked example — Sunrise Dental</p><p>120 reminders a month × US$0.008 ≈ US$0.96, about R17 a month. If it prevents five no-shows at R650, that's R3,250 saved. Utility messages at small-business volume are almost always worth it. Marketing blasts to thousands of people are the expensive ones — measure them.</p></div>
+
+  <div class="lesson-head"><span class="num">11.4</span><h3>Setting it up, step by step</h3></div>
+  <ol>
+    <li><b>Pick the number.</b> A number on the Platform can't be used in the normal WhatsApp app at the same time. Most small businesses add a second number for automation, or move their main number across once they're confident.</li>
+    <li><b>Meta Business account.</b> Create one at business.facebook.com if you don't have one, and complete <b>business verification</b> — you'll need registration documents or proof of address in the business's name.</li>
+    <li><b>Developer app.</b> At developers.facebook.com, create an app of the Business type and add the <b>WhatsApp</b> product. Meta gives you a test number to start with.</li>
+    <li><b>Add your number</b> in WhatsApp Manager and verify it by SMS or a call.</li>
+    <li><b>Permanent access.</b> In Business settings, create a <b>system user</b>, give it access to your WhatsApp account, and generate a token with the WhatsApp messaging and management permissions. Store it safely — it's a password.</li>
+    <li><b>Connect n8n.</b> In n8n, create WhatsApp credentials with the token and your WhatsApp Business account ID. The <b>WhatsApp Business Cloud</b> node sends messages and templates; the <b>WhatsApp Trigger</b> receives them, using your Meta app's ID and secret.</li>
+  </ol>
+  <p>Prefer not to touch Meta's developer tools? A provider such as Twilio, or a South African WhatsApp provider, does steps 3–5 for you in exchange for a monthly or per-message fee. n8n has a Twilio node too.</p>
+
+  <div class="lesson-head"><span class="num">11.5</span><h3>Writing templates that get approved</h3></div>
+  <ul>
+    <li>Use variables for anything that changes: <span class="mono">Hi {{1}}, your appointment is on {{2}} at {{3}}.</span> Meta asks for sample values when you submit.</li>
+    <li>Keep utility templates purely transactional. "Reminder of your appointment" is utility; "Reminder — and 20% off whitening!" is marketing.</li>
+    <li>Say who you are in the first line, and make replies or opt-out obvious.</li>
+    <li>Approval is often quick, but allow a day. If a template is rejected, read the reason, simplify, and resubmit.</li>
+  </ul>
+  <p>Then swap the email steps in Modules 8–10 for WhatsApp template messages, one workflow at a time, and test each with your own number.</p>
+
+  <div class="exercise"><p class="label">Exercise · 1–3 days, about 3 hours of work</p>
+    <ol>
+      <li>Count your monthly business-initiated messages by category and estimate the cost.</li>
+      <li>If it's worth it: complete steps 1–6, submit a booking-reminder template, and send it to yourself from n8n.</li>
+      <li>If it isn't yet: write down the volume at which it would be, and stay on email and wa.me links until then.</li>
+    </ol>
+  </div>
+  <h4>Module 11 checklist</h4>
+  <ul class="check"><li>I've decided: app or Platform, for now.</li><li>I know the 24-hour window and the three categories.</li><li>I've estimated my monthly message cost.</li><li>If on the Platform: one template approved and sent from n8n.</li></ul>
+</section>
+
+<!-- MODULE 12 -->
+<section class="section">
+  <div class="band">
+    <p class="eyebrow">Module 12</p>
+    <h2>An AI assistant on your own information</h2>
+    <p>An assistant that answers customers from your prices, hours and policies, and hands over to a person when it should.</p>
+  </div>
+
+  <div class="lesson-head"><span class="num">12.1</span><h3>What it should and shouldn't do</h3></div>
+  <div class="grid2">
+    <div class="card"><p class="label">Good jobs for an assistant</p><ul><li>Prices, hours, location, parking</li><li>What's included in a service</li><li>Booking links and how booking works</li><li>Medical aids accepted, payment options</li><li>Taking down a lead's details</li></ul></div>
+    <div class="card"><p class="label">Always a person</p><ul><li>Complaints and refunds</li><li>Medical, legal or financial questions</li><li>Anything about a specific account or bill</li><li>Emergencies</li><li>Anyone who asks for a person</li></ul></div>
+  </div>
+
+  <div class="lesson-head"><span class="num">12.2</span><h3>The knowledge sheet</h3></div>
+  <p>Start from your Module 3 business brain. Rewrite it as short, clear question-and-answer pairs — the way a customer would ask, with the answer you'd give. "Do you take Discovery? — Yes. We charge medical-aid rates and claim directly for most Discovery plans; bring your card." Thirty good pairs beat a hundred vague paragraphs. Add a section headed "Hand over to a person when…" listing the cases above.</p>
+
+  <div class="lesson-head"><span class="num">12.3</span><h3>Build it in n8n</h3></div>
+  <ol>
+    <li>Add a <b>Chat Trigger</b> ("When chat message received") — it gives you a chat window inside n8n for testing.</li>
+    <li>Add an <b>AI Agent</b> node. Under Chat Model, connect a model — for example the <b>Anthropic Chat Model</b> for Claude, or the OpenAI Chat Model — with an API key from the provider. A small, inexpensive model is plenty for FAQs.</li>
+    <li>Under Memory, add <b>Simple Memory</b> (called Window Buffer Memory in older versions) so it remembers the last few messages of the conversation.</li>
+    <li>In the agent's system message, paste the template from Appendix A, then your knowledge sheet underneath.</li>
+    <li>For larger knowledge — hundreds of products or long documents — use a vector store such as Pinecone with the agent's retrieval tool instead of pasting everything. Most small businesses don't need this.</li>
+  </ol>
+
+  <div class="lesson-head"><span class="num">12.4</span><h3>Test it like a customer would</h3></div>
+  <p>Collect 25 real questions from your WhatsApp history, including five it should refuse or hand over. Ask each one and score the answer:</p>
+  <table class="plain">
+    <thead><tr><th>Result</th><th>Meaning</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Correct</td><td>Right answer, right tone</td><td>—</td></tr>
+      <tr><td>Wrong</td><td>Gave incorrect information</td><td>Add or clarify that answer in the knowledge sheet</td></tr>
+      <tr><td>Invented</td><td>Made something up that isn't in the sheet</td><td>Strengthen "only from the information below" in the system message</td></tr>
+      <tr><td>Should have handed over</td><td>Answered something a person should</td><td>Add the case to the hand-over list</td></tr>
+    </tbody>
+  </table>
+  <p>Don't put it in front of customers until at least 22 of 25 are correct and every hand-over case is right. Re-run the same 25 questions every time you change the knowledge sheet.</p>
+
+  <div class="lesson-head"><span class="num">12.5</span><h3>Go live — gently</h3></div>
+  <ul>
+    <li><b>Website first.</b> n8n's chat can be embedded on a website, which needs no Meta set-up — a safe place to learn how real customers use it.</li>
+    <li><b>Then WhatsApp.</b> Swap the Chat Trigger for the <b>WhatsApp Trigger</b>, and send the agent's reply with the <b>WhatsApp Business Cloud</b> node.</li>
+    <li><b>Log everything.</b> Append every question and answer to a Questions tab. Every week, read it, mark anything wrong, and improve the knowledge sheet. The assistant improves without new code.</li>
+    <li><b>Hand-over in practice.</b> When the agent decides a person is needed, it tells the customer who will reply and by when, and n8n emails or messages that person straight away.</li>
+    <li><b>Watch the cost.</b> Check your model provider's usage page weekly for the first month. Set a monthly spending limit there.</li>
+  </ul>
+
+  <div class="exercise"><p class="label">Exercise · 3–4 hours</p>
+    <p>Write your knowledge sheet as question-and-answer pairs. Build the assistant, run the 25-question test, fix and re-test until you reach 22 of 25. Then put it on your website or WhatsApp, with logging switched on.</p>
+  </div>
+  <h4>Module 12 checklist</h4>
+  <ul class="check"><li>Knowledge sheet written as Q&amp;A pairs.</li><li>Assistant passes 22 of 25 test questions.</li><li>Hand-over works and alerts a person.</li><li>Every conversation is logged.</li><li>A monthly spending limit is set.</li></ul>
+</section>
+
+<!-- PART 4 DIVIDER -->
+<section class="section">
+  <div class="band" style="padding:14mm 9mm 12mm">
+    <p class="eyebrow">Part 4</p>
+    <h2>Run it</h2>
+    <p>Make it legal, keep it reliable, adapt it to your industry, and prove it pays.</p>
+  </div>
+  <p class="lede">Systems that handle customers' details have to be run responsibly, and systems nobody watches break quietly. This part covers POPIA, reliability, ready-made playbooks for five industries, and how to measure what you've built — so you know what to build next.</p>
+</section>
+
+<!-- MODULE 13 -->
+<section class="section">
+  <div class="band">
+    <p class="eyebrow">Module 13</p>
+    <h2>POPIA in practice</h2>
+    <p>Everything you've built handles personal information. Here's how to do that legally — in plain language.</p>
+  </div>
+
+  <div class="lesson-head"><span class="num">13.1</span><h3>The eight conditions, in one table</h3></div>
+  <p>The Protection of Personal Information Act sets eight conditions for handling personal information lawfully:</p>
+  <table class="plain">
+    <thead><tr><th style="width:30%">Condition</th><th>What it means for your automations</th></tr></thead>
+    <tbody>
+      <tr><td>Accountability</td><td>You are responsible for everything your systems do with personal information.</td></tr>
+      <tr><td>Processing limitation</td><td>Collect only what you need, lawfully, and with consent where it's required.</td></tr>
+      <tr><td>Purpose specification</td><td>Collect for a stated reason. Don't keep data longer than you need it.</td></tr>
+      <tr><td>Further processing limitation</td><td>Don't use it later for something unrelated to why you collected it.</td></tr>
+      <tr><td>Information quality</td><td>Keep it accurate and up to date.</td></tr>
+      <tr><td>Openness</td><td>Tell people what you collect and why — a short privacy notice.</td></tr>
+      <tr><td>Security safeguards</td><td>Protect it: passwords, two-step verification, limited access.</td></tr>
+      <tr><td>Data subject participation</td><td>People can ask what you hold about them, and ask you to correct or delete it.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="lesson-head"><span class="num">13.2</span><h3>Direct marketing and consent</h3></div>
+  <p>Electronic direct marketing — WhatsApp, SMS, email — needs the person's consent. The main exception is an existing customer, receiving marketing about similar products or services, who was given the chance to opt out when you collected their details and on every message after. Service messages about something the customer started — their booking, their quote, their invoice — are not direct marketing.</p>
+  <div class="card"><p class="label">Consent wording for your forms</p><p>"☐ I agree that [Business] may contact me on WhatsApp, SMS or email about my enquiry. ☐ I'd also like occasional news and offers. I can opt out at any time by replying STOP." Store each answer in the Consent column.</p></div>
+
+  <div class="lesson-head"><span class="num">13.3</span><h3>Your POPIA file</h3></div>
+  <ul class="check">
+    <li><b>Information Officer registered</b> with the Information Regulator. By default this is the owner or head of the business.</li>
+    <li><b>A privacy notice</b> on your website and forms: what you collect, why, who you share it with, how long you keep it, and how to contact you.</li>
+    <li><b>A list of where personal information lives</b> — your Pipeline sheet, n8n, WhatsApp, email, your AI model provider.</li>
+    <li><b>Written agreements with operators</b> — anyone processing data for you, such as an automation agency or a chatbot company — covering how they protect it.</li>
+    <li><b>A retention rule.</b> For example: delete or anonymise leads that didn't become customers after 12 months.</li>
+    <li><b>A breach plan.</b> If personal information is accessed without authorisation, you must notify the Information Regulator and the affected people as soon as reasonably possible. Know who does what.</li>
+  </ul>
+
+  <div class="lesson-head"><span class="num">13.4</span><h3>Security basics that stop most problems</h3></div>
+  <ul>
+    <li>Two-step verification on Google, WhatsApp, Meta, n8n and your AI provider.</li>
+    <li>Each staff member uses their own account; remove access the day someone leaves.</li>
+    <li>API keys and tokens live only in n8n credentials — never in a sheet, an email or a chat.</li>
+    <li>Don't send sensitive information (ID numbers, medical details) through your AI assistant at all.</li>
+  </ul>
+  <p class="note">This is general guidance, not legal advice. For anything unclear, consult the Information Regulator's guidance or a legal adviser.</p>
+
+  <div class="exercise"><p class="label">Exercise · 2 hours</p>
+    <p>Add consent checkboxes to every form. Turn on two-step verification everywhere. Write your privacy notice and your list of where data lives. Register your Information Officer if you haven't.</p>
+  </div>
+  <h4>Module 13 checklist</h4>
+  <ul class="check"><li>Consent captured and stored.</li><li>Two-step verification everywhere.</li><li>Privacy notice published.</li><li>Information Officer registered.</li><li>Retention rule and breach plan written down.</li></ul>
+</section>
+
+<!-- MODULE 14 -->
+<section class="section">
+  <div class="band">
+    <p class="eyebrow">Module 14</p>
+    <h2>Reliability and troubleshooting</h2>
+    <p>An automation that fails silently is worse than none — you stop checking because you trust it.</p>
+  </div>
+
+  <div class="lesson-head"><span class="num">14.1</span><h3>Error alerts</h3></div>
+  <ol>
+    <li>Create a workflow called <span class="mono">System · Error alerts</span> starting with the <b>Error Trigger</b> node.</li>
+    <li>Add a Gmail node that emails you the failed workflow's name, the error message and a link to the execution — all available from the Error Trigger's output.</li>
+    <li>In every other workflow, open <b>Workflow settings</b> and set <b>Error workflow</b> to this one.</li>
+    <li>Test it by breaking something on purpose — rename a sheet column — and confirm the email arrives.</li>
+  </ol>
+
+  <div class="lesson-head"><span class="num">14.2</span><h3>The monthly ten-minute check</h3></div>
+  <ul class="check">
+    <li>Submit a test lead — does it arrive with an alert?</li>
+    <li>Create a test booking for tomorrow — does the reminder go?</li>
+    <li>Ask the assistant three questions — still correct?</li>
+    <li>Open Executions — any failures you missed?</li>
+    <li>Check AI and WhatsApp spend against last month.</li>
+    <li>Export all workflows and save the files somewhere safe.</li>
+    <li>Update the "last checked" date in your Automations tab.</li>
+  </ul>
+
+  <div class="lesson-head"><span class="num">14.3</span><h3>The twelve most common errors</h3></div>
+  <table class="plain">
+    <thead><tr><th style="width:34%">Symptom</th><th>Usual cause and fix</th></tr></thead>
+    <tbody>
+      <tr><td>Reminders arrive at the wrong time</td><td>Timezone. Set Africa/Johannesburg in instance and workflow settings (Module 6.4).</td></tr>
+      <tr><td>"Column not found" in Google Sheets</td><td>A column was renamed or has a trailing space. Match names exactly.</td></tr>
+      <tr><td>Workflow works in testing, not for real</td><td>It isn't Active, or you shared the test URL instead of the production URL.</td></tr>
+      <tr><td>Google credential stops working</td><td>Sign-in expired or password changed. Reconnect the credential.</td></tr>
+      <tr><td>Duplicate rows</td><td>Use Append or update row, matching on Phone (Module 7.2).</td></tr>
+      <tr><td>Expression shows "undefined"</td><td>The field name differs, or the data comes from a different node. Drag the field from the input panel.</td></tr>
+      <tr><td>WhatsApp message not delivered</td><td>Outside the 24-hour window without a template, wrong phone format, or template not approved.</td></tr>
+      <tr><td>WhatsApp template rejected</td><td>Promotional wording in a utility template, or missing sample values. Simplify and resubmit.</td></tr>
+      <tr><td>AI assistant invents answers</td><td>Knowledge sheet gap. Add the answer; strengthen "only from the information below".</td></tr>
+      <tr><td>AI costs higher than expected</td><td>Large model, or too much text sent each time. Use a smaller model; trim the knowledge sheet; set a limit.</td></tr>
+      <tr><td>Schedule didn't run</td><td>Workflow inactive, or self-hosted n8n was off. Use Cloud or a server for anything customers depend on.</td></tr>
+      <tr><td>Same follow-up sent twice</td><td>The sheet update after sending failed. Check the Update row node matches on the right column.</td></tr>
+    </tbody>
+  </table>
+  <p>For anything not on this list, open the failed execution, copy the error message, and ask Claude: "I'm building an n8n workflow that [does X]. At the [node name] node I get this error: [paste]. What are the likely causes, and what should I check first?"</p>
+
+  <div class="exercise"><p class="label">Exercise · 45 minutes</p><p>Build the error-alert workflow, connect it to every workflow, test it, and put the monthly check in your calendar as a recurring event.</p></div>
+  <h4>Module 14 checklist</h4>
+  <ul class="check"><li>Error alerts working on every workflow.</li><li>Monthly check scheduled.</li><li>Workflows exported and backed up.</li></ul>
+</section>
+
+<!-- MODULE 15 -->
+<section class="section">
+  <div class="band">
+    <p class="eyebrow">Module 15</p>
+    <h2>Industry playbooks</h2>
+    <p>The first three automations to build, the messages to send, and the number to watch — for five kinds of business.</p>
+  </div>
+
+  <h3>Medical and dental practices</h3>
+  <table class="plain"><tbody>
+    <tr><td>Build first</td><td>1. Booking reminders and the 14:00 rescue list · 2. Recall reminders for check-ups · 3. An FAQ assistant for medical aids, prices and hours</td></tr>
+    <tr><td>Key message</td><td>"Hi {{1}}, it's time for your six-monthly check-up at [practice]. Book a time that suits you here: [link]."</td></tr>
+    <tr><td>Never automate</td><td>Clinical advice, test results, anything about a diagnosis. The assistant always says: "A member of our team will call you."</td></tr>
+    <tr><td>Watch</td><td>No-shows per month and recall bookings per month</td></tr>
+  </tbody></table>
+
+  <h3>Salons, barbers and beauty</h3>
+  <table class="plain"><tbody>
+    <tr><td>Build first</td><td>1. Booking page and reminders · 2. Rebooking reminder 4–6 weeks after each visit · 3. Review requests</td></tr>
+    <tr><td>Key message</td><td>"Hi {{1}}, it's been about five weeks since your last visit. Want to book your next one? [link]"</td></tr>
+    <tr><td>Never automate</td><td>Replies to unhappy clients, or anything about allergic reactions</td></tr>
+    <tr><td>Watch</td><td>Rebooking rate and Google rating</td></tr>
+  </tbody></table>
+
+  <h3>Trades — plumbers, electricians, builders</h3>
+  <table class="plain"><tbody>
+    <tr><td>Build first</td><td>1. Lead form with a photo upload, and instant alerts · 2. The quote follow-up ladder · 3. Invoice reminders with payment links</td></tr>
+    <tr><td>Key message</td><td>"Thanks {{1}} — to quote accurately, please send a photo of the problem and your suburb. We'll reply with a price today."</td></tr>
+    <tr><td>Never automate</td><td>Emergency safety advice beyond "turn off the main valve or the power and call us"</td></tr>
+    <tr><td>Watch</td><td>Quote win rate and days to payment</td></tr>
+  </tbody></table>
+
+  <h3>Property and rental agents</h3>
+  <table class="plain"><tbody>
+    <tr><td>Build first</td><td>1. Enquiry qualification — budget, area, move-in date, pets · 2. Viewing bookings and reminders · 3. Follow-up after each viewing</td></tr>
+    <tr><td>Key message</td><td>"Thanks for your interest in [property]. A few quick questions so we can help: your budget, move-in date, and how many people?"</td></tr>
+    <tr><td>Never automate</td><td>Approving tenants, credit decisions, anything that could discriminate</td></tr>
+    <tr><td>Watch</td><td>Enquiry-to-viewing rate</td></tr>
+  </tbody></table>
+
+  <h3>Shops and online sellers</h3>
+  <table class="plain"><tbody>
+    <tr><td>Build first</td><td>1. Order confirmation and delivery updates · 2. An FAQ assistant for stock, sizes, delivery and returns · 3. Review and repeat-purchase messages</td></tr>
+    <tr><td>Key message</td><td>"Hi {{1}}, your order {{2}} is on its way. Track it here: {{3}}."</td></tr>
+    <tr><td>Never automate</td><td>Refund decisions, and anything stock-related unless your stock data is accurate in real time</td></tr>
+    <tr><td>Watch</td><td>Questions answered without a person; repeat-purchase rate</td></tr>
+  </tbody></table>
+
+  <div class="exercise"><p class="label">Exercise · 30 minutes</p><p>Choose the playbook closest to your business. Compare its "build first" list with your Module 1 top three. Where they differ, decide which to do first — and write down why.</p></div>
+</section>
+
+<!-- MODULE 16 -->
+<section class="section">
+  <div class="band">
+    <p class="eyebrow">Module 16</p>
+    <h2>Measure it, then build the next one</h2>
+    <p>An automation you can't measure is one you'll eventually switch off.</p>
+  </div>
+
+  <div class="lesson-head"><span class="num">16.1</span><h3>The weekly report</h3></div>
+  <p>Add a <b>Weekly</b> tab to your Pipeline sheet and fill in one row every Monday — or build a workflow to do it from your other tabs:</p>
+  <table class="plain">
+    <thead><tr><th>Number</th><th>Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><td>Leads captured</td><td>Leads tab, last 7 days</td></tr>
+      <tr><td>Average first reply time</td><td>Spot-check 10 chats</td></tr>
+      <tr><td>Quotes sent, won, lost</td><td>Status changes in the Leads tab</td></tr>
+      <tr><td>Bookings and no-shows</td><td>Calendar and Reminders tab</td></tr>
+      <tr><td>Invoices paid on time</td><td>Invoices tab</td></tr>
+      <tr><td>Reviews received</td><td>Your Google Business Profile</td></tr>
+      <tr><td>Hours saved</td><td>Your honest estimate</td></tr>
+    </tbody>
+  </table>
+
+  <div class="lesson-head"><span class="num">16.2</span><h3>Your return in rand</h3></div>
+  <div class="card"><p class="label">The formula</p><p>(extra jobs won × average job) + (no-shows prevented × average booking) + (hours saved × your hourly worth) − (tool costs + message costs + AI costs) = <b>monthly return</b>.</p></div>
+  <p>If it's positive, keep going. If it's not, fix your weakest workflow before adding another. Re-run your Module 1 scorecard every quarter: the leaks you've fixed drop off, and new ones rise to the top.</p>
+
+  <div class="lesson-head"><span class="num">16.3</span><h3>Your 30-day plan</h3></div>
+  <table class="plain">
+    <thead><tr><th style="width:14%">Week</th><th>Build</th><th style="width:32%">Done when</th></tr></thead>
+    <tbody>
+      <tr><td>Week 1</td><td>Modules 1–4: scorecard, WhatsApp Business, business brain, Pipeline sheet</td><td>Quick replies live; every enquiry in the sheet</td></tr>
+      <tr><td>Week 2</td><td>Modules 5–7: plans, n8n set-up, lead capture, morning digest</td><td>Leads arrive with alerts; digest runs</td></tr>
+      <tr><td>Week 3</td><td>Modules 8–10: follow-up ladder, booking reminders, invoice reminders, reviews</td><td>Each runs once correctly on test data</td></tr>
+      <tr><td>Week 4</td><td>Modules 13–14 and 16: POPIA file, error alerts, first weekly report</td><td>First week of numbers recorded</td></tr>
+    </tbody>
+  </table>
+
+  <div class="lesson-head"><span class="num">16.4</span><h3>The 90-day roadmap</h3></div>
+  <ul>
+    <li><b>Month 2:</b> decide on the WhatsApp Platform (Module 11) and move your highest-volume messages onto it.</li>
+    <li><b>Month 3:</b> build and test your AI assistant (Module 12), on your website first.</li>
+    <li><b>Every month:</b> the ten-minute check, the weekly report, and one improvement from the Questions tab.</li>
+  </ul>
+
+  <div class="callout"><p class="label">When to get help</p><p>If a workflow has taken you more than three evenings and still doesn't work, it has become your new time leak. KenganAutomations builds and runs these systems for a monthly fee — and your course fee comes off the setup cost if you sign up within 60 days of buying the course.</p></div>
+</section>

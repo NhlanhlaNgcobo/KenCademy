@@ -1,0 +1,25 @@
+{
+  "name": "kencademy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "KenCademy: Kengan Automations' cohort course platform (rands, PayFast, South African hosting)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "seed": "node scripts/seed.js",
+    "seed:demo": "node scripts/seed.js --demo"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.2",
+    "next": "^16.5.1",
+    "nodemailer": "^10.6.4",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

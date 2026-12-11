@@ -1,0 +1,358 @@
+
+<!-- PART 2 DIVIDER -->
+<section class="section">
+  <div class="band" style="padding:14mm 9mm 12mm">
+    <p class="eyebrow">Part 2</p>
+    <h2>Build</h2>
+    <p>Six automations that catch, chase and remind — so nothing depends on anyone remembering.</p>
+  </div>
+  <p class="lede">This is where the course pays for itself. You'll set up n8n, the automation tool, and build the systems behind the leaks you priced in Module 1. Build them in order: each one reuses pieces of the one before.</p>
+  <table class="plain">
+    <thead><tr><th>Module</th><th>You build</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>5 · Think like an automation</td><td>A one-page plan for every workflow</td><td>1 hour</td></tr>
+      <tr><td>6 · Set up n8n properly</td><td>A working n8n, connected to Google</td><td>2–3 hours</td></tr>
+      <tr><td>7 · Catch every lead</td><td>Lead form, instant alerts, morning digest</td><td>3 hours</td></tr>
+      <tr><td>8 · The follow-up engine</td><td>A quote ladder that never forgets</td><td>2 hours</td></tr>
+      <tr><td>9 · Bookings and no-shows</td><td>Reminders and a rescue list</td><td>2–3 hours</td></tr>
+      <tr><td>10 · Get paid, get reviewed</td><td>Invoice reminders, reviews and referrals</td><td>2–3 hours</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- MODULE 5 -->
+<section class="section">
+  <div class="band">
+    <p class="eyebrow">Module 5</p>
+    <h2>Think like an automation</h2>
+    <p>One pattern describes every workflow in this course. Learn it, and you can design automations for anything.</p>
+  </div>
+
+  <div class="lesson-head"><span class="num">5.1</span><h3>Trigger → Decision → Action → Owner → Result</h3></div>
+  <table class="plain">
+    <tbody>
+      <tr><td>Trigger</td><td>What starts it? A form is submitted, a message arrives, it's 08:00, a booking is tomorrow, a row changes.</td></tr>
+      <tr><td>Decision</td><td>What has to be checked? Is this a new customer? Is the quote still open? Is it after hours?</td></tr>
+      <tr><td>Action</td><td>What happens? Save the lead, send a reminder, alert a person, update a status.</td></tr>
+      <tr><td>Owner</td><td>Which person is responsible when the automation can't finish the job?</td></tr>
+      <tr><td>Result</td><td>What number tells you it worked? Reply time, bookings, payments, reviews.</td></tr>
+    </tbody>
+  </table>
+  <p>If you can't fill in all five, you're not ready to build. The <b>Owner</b> is the one people skip, and it's why automations fail quietly for weeks.</p>
+  <div class="card"><p class="label">Sunrise Dental — booking reminders, on one page</p>
+    <table class="plain"><tbody>
+      <tr><td>Trigger</td><td>Every day at 08:00</td></tr>
+      <tr><td>Decision</td><td>Which appointments are tomorrow? Has a reminder already gone?</td></tr>
+      <tr><td>Action</td><td>Send each patient a reminder; log it; list unconfirmed patients at 14:00</td></tr>
+      <tr><td>Owner</td><td>Receptionist calls everyone on the 14:00 list</td></tr>
+      <tr><td>Result</td><td>No-shows per month, down from 10</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="lesson-head"><span class="num">5.2</span><h3>Design for what goes wrong</h3></div>
+  <p>Every automation will one day meet something it doesn't expect. Plan for these before you build:</p>
+  <ul>
+    <li><b>Missing information.</b> A customer leaves the phone field empty. What happens? (Usually: alert a person, don't send anything.)</li>
+    <li><b>Duplicates.</b> The same person enquires twice. Do they get two welcome messages? (Usually: match on phone number.)</li>
+    <li><b>A connected app is down.</b> Google or WhatsApp has a bad hour. (Module 14: error alerts.)</li>
+    <li><b>The customer replies something odd.</b> "Maybe" instead of 1 or 2. (Usually: a person handles anything unexpected.)</li>
+    <li><b>Stopping.</b> How does it know when to stop chasing? (A status change, a reply, or a fixed number of tries.)</li>
+  </ul>
+
+  <div class="lesson-head"><span class="num">5.3</span><h3>Name it, document it, own it</h3></div>
+  <p>Give every workflow a clear name that says what it does: <span class="mono">Leads · Form to sheet and alert</span>, not <span class="mono">My workflow 3</span>. Keep a tab in your Pipeline sheet called <b>Automations</b> with one row per workflow: name, what it does, its trigger, its owner, and the date it was last checked. When something breaks in six months, this tab is how you'll know what you built.</p>
+
+  <div class="exercise"><p class="label">Exercise · 45 minutes</p>
+    <p>Write a one-page plan, in the five-part pattern, for each of your top three leaks from Module 1. For each, list what could go wrong and what should happen. Add an Automations tab to your Pipeline sheet.</p>
+  </div>
+  <h4>Module 5 checklist</h4>
+  <ul class="check"><li>A five-part plan for each of my top three leaks.</li><li>A "what goes wrong" list for each.</li><li>An Automations tab in my Pipeline sheet.</li></ul>
+</section>
+
+<!-- MODULE 6 -->
+<section class="section">
+  <div class="band">
+    <p class="eyebrow">Module 6</p>
+    <h2>Set up n8n properly</h2>
+    <p>n8n is the engine for everything in Parts 2 and 3. Set it up once, carefully, and everything after is easier.</p>
+  </div>
+
+  <div class="lesson-head"><span class="num">6.1</span><h3>What n8n is</h3></div>
+  <p>n8n connects your apps together. You build a <b>workflow</b> on a canvas by joining boxes called <b>nodes</b>: a <b>trigger</b> node that starts it, then nodes that do things — read a sheet, send an email, ask an AI model. Data flows from node to node as <b>items</b>. Every run is saved as an <b>execution</b> you can open and inspect. That's the whole idea; the rest is practice.</p>
+
+  <div class="lesson-head"><span class="num">6.2</span><h3>Cloud or your own server?</h3></div>
+  <table class="plain">
+    <thead><tr><th></th><th>n8n Cloud</th><th>Self-hosted</th></tr></thead>
+    <tbody>
+      <tr><td>Set-up</td><td>Sign up at n8n.io — five minutes</td><td>Docker on your computer or a small rented server</td></tr>
+      <tr><td>Cost</td><td>Free trial, then a monthly plan</td><td>The software is free; a small server costs roughly what a cloud plan does</td></tr>
+      <tr><td>Always on</td><td>Yes</td><td>Only if it's on a server, not your laptop</td></tr>
+      <tr><td>Public web address</td><td>Included — needed for WhatsApp and website forms</td><td>You set up a domain and HTTPS yourself</td></tr>
+      <tr><td>Maintenance</td><td>Done for you</td><td>Updates and backups are your job</td></tr>
+      <tr><td>Best for</td><td>Most owners taking this course</td><td>The technically confident, or many clients</td></tr>
+    </tbody>
+  </table>
+  <p><b>Recommendation:</b> start on n8n Cloud's trial to learn. Once your workflows earn their keep, decide whether to stay on Cloud or move to a server. You can export your workflows and import them anywhere.</p>
+
+  <div class="lesson-head"><span class="num">6.3</span><h3>Running it on your own computer (optional)</h3></div>
+  <p>Install Docker Desktop, then open a terminal and run:</p>
+  <pre>docker volume create n8n_data
+docker run -it --rm --name n8n -p 5678:5678 \
+  -e GENERIC_TIMEZONE="Africa/Johannesburg" -e TZ="Africa/Johannesburg" \
+  -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n</pre>
+  <p>Open <span class="mono">http://localhost:5678</span> and create your owner account. Your workflows are stored in the <span class="mono">n8n_data</span> volume, so they survive restarts. This is perfect for learning; for real customers, use Cloud or a server, because your laptop sleeps and has no public address.</p>
+  <div class="card"><p class="label">For a server later — the production shape</p><p>On a server you'd run n8n with a PostgreSQL database, a fixed <span class="mono">N8N_ENCRYPTION_KEY</span> that you back up, <span class="mono">WEBHOOK_URL</span> set to your domain, the timezone set to Africa/Johannesburg, and a reverse proxy such as Caddy for HTTPS. n8n's own documentation has a Docker Compose example. If that sentence lost you, stay on Cloud — that's what it's for.</p></div>
+
+  <div class="lesson-head"><span class="num">6.4</span><h3>Set the timezone — before anything else</h3></div>
+  <p>Reminders sent at 06:00 instead of 08:00 are the most common beginner mistake, and it's always the timezone. On n8n Cloud, open <b>Settings</b> and set the instance timezone to <b>Africa/Johannesburg</b>. Each workflow can also set its own timezone under <b>Workflow settings</b> — check it there too. On self-hosted n8n, the two environment variables above do it.</p>
+
+  <div class="lesson-head"><span class="num">6.5</span><h3>Connect Google</h3></div>
+  <p>Add a Google Sheets node, click <b>Create new credential</b>, and sign in with Google. On n8n Cloud, this is a one-click sign-in. On self-hosted n8n you first create an OAuth client in Google Cloud Console — n8n's Google credentials page walks you through it, including the redirect address to paste. Repeat for Gmail and Google Calendar when you need them. Use a business Google account, not your personal one.</p>
+
+  <div class="lesson-head"><span class="num">6.6</span><h3>Expressions: the ten you'll actually use</h3></div>
+  <p>Expressions let a node use data from earlier nodes. They go inside double curly braces. You'll use these constantly:</p>
+  <table class="plain">
+    <thead><tr><th style="width:46%">Expression</th><th>Gives you</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mono">{{ $json.Name }}</span></td><td>The Name field from the previous node</td></tr>
+      <tr><td><span class="mono">{{ $('Leads form').item.json.Phone }}</span></td><td>The Phone field from a specific earlier node, by its name</td></tr>
+      <tr><td><span class="mono">{{ $now.toFormat('yyyy-MM-dd') }}</span></td><td>Today's date, e.g. 2027-03-15</td></tr>
+      <tr><td><span class="mono">{{ $now.toFormat('dd MMM yyyy, HH:mm') }}</span></td><td>15 Mar 2027, 08:00</td></tr>
+      <tr><td><span class="mono">{{ $today.plus({days: 1}).toISO() }}</span></td><td>Midnight at the start of tomorrow</td></tr>
+      <tr><td><span class="mono">{{ $today.plus({days: 2}).toISO() }}</span></td><td>Midnight at the start of the day after</td></tr>
+      <tr><td><span class="mono">{{ $json.Name.split(' ')[0] }}</span></td><td>First name only</td></tr>
+      <tr><td><span class="mono">{{ $json.Phone.replace(/^0/, '27') }}</span></td><td>082… turned into 2782…</td></tr>
+      <tr><td><span class="mono">{{ $json.Value || 0 }}</span></td><td>The value, or 0 if it's empty</td></tr>
+      <tr><td><span class="mono">{{ DateTime.fromISO($json.start.dateTime).toFormat('HH:mm') }}</span></td><td>The time of a calendar event, e.g. 14:30</td></tr>
+    </tbody>
+  </table>
+  <p>Drag fields from the input panel on the left of any node instead of typing them — n8n writes the expression for you.</p>
+
+  <div class="lesson-head"><span class="num">6.7</span><h3>Testing like a professional</h3></div>
+  <ul>
+    <li><b>Test step</b> runs one node; <b>Test workflow</b> runs the whole thing with test data.</li>
+    <li><b>Pin data</b> on a trigger node so you can re-test without submitting the form every time.</li>
+    <li>Open <b>Executions</b> to see every past run, what went in and out of each node, and where it failed.</li>
+    <li>A workflow only runs on its own once you switch it to <b>Active</b>. Forms and webhooks also have separate test and production addresses — use the production one with real customers.</li>
+  </ul>
+
+  <div class="exercise"><p class="label">Exercise · 2 hours</p>
+    <ol>
+      <li>Start an n8n Cloud trial, or run n8n in Docker.</li>
+      <li>Set the timezone to Africa/Johannesburg.</li>
+      <li>Connect Google Sheets and Gmail.</li>
+      <li>Build a two-node test: a Manual Trigger, then a Google Sheets "Get row(s)" node that reads your Pipeline sheet. Run it and look at the output.</li>
+    </ol>
+  </div>
+  <h4>Module 6 checklist</h4>
+  <ul class="check"><li>n8n running.</li><li>Timezone set to Africa/Johannesburg.</li><li>Google Sheets and Gmail connected.</li><li>I can read my Pipeline sheet from n8n.</li></ul>
+</section>
+
+<!-- MODULE 7 -->
+<section class="section">
+  <div class="band">
+    <p class="eyebrow">Module 7</p>
+    <h2>Catch every lead</h2>
+    <p>Every enquiry lands in your pipeline, you're alerted in seconds, and anything waiting too long comes back to you every morning.</p>
+  </div>
+
+  <div class="lesson-head"><span class="num">7.1</span><h3>Build the lead form</h3></div>
+  <ol>
+    <li>Create a workflow called <span class="mono">Leads · Form to sheet and alert</span>.</li>
+    <li>Add the <b>n8n Form Trigger</b> ("On form submission"). Title: "Get a quote" or "Book an appointment". Add fields: Name (required), WhatsApp number (required), Email, What do you need? (required), How did you hear about us? (dropdown: Google, Facebook, Instagram, Referral, Other), and a consent checkbox (Module 13).</li>
+    <li>Set the response text: "Thanks — we'll reply on WhatsApp within 2 working hours."</li>
+  </ol>
+
+  <div class="lesson-head"><span class="num">7.2</span><h3>Save it, without duplicates</h3></div>
+  <ol>
+    <li>Add a <b>Code</b> node, with Mode set to <b>Run Once for Each Item</b>, to clean the phone number. Turn 082 123 4567 into 27821234567:
+      <pre>const p = ($json['WhatsApp number'] || '').replace(/\D/g, '');
+return [{ json: { ...$json, Phone: p.startsWith('0') ? '27' + p.slice(1) : p } }];</pre></li>
+    <li>Add a <b>Google Sheets</b> node with the operation <b>Append or update row</b>. Choose your Pipeline sheet and the Leads tab. Set <b>Column to match on</b> to <span class="mono">Phone</span>. If the person enquired before, their row is updated instead of duplicated.</li>
+    <li>Map the fields: Date <span class="mono">{{ $now.toFormat('yyyy-MM-dd') }}</span>, Name, Phone, Email, Need, Source <span class="mono">Form</span>, Status <span class="mono">New</span>, Next action <span class="mono">{{ $now.toFormat('yyyy-MM-dd') }}</span>, Consent.</li>
+  </ol>
+
+  <div class="lesson-head"><span class="num">7.3</span><h3>Alert yourself — and the customer</h3></div>
+  <ol>
+    <li>Add a <b>Gmail</b> node, operation <b>Send</b>, to yourself. Subject: <span class="mono">New lead: {{ $json.Name }}</span>. Body: what they need, their number as a clickable link — <span class="mono">https://wa.me/{{ $json.Phone }}</span> — and the source.</li>
+    <li>If they gave an email, add a second Gmail node to send them a short confirmation. Put an <b>IF</b> node in front so it only runs when Email is not empty.</li>
+    <li>Test it with your own details, then switch the workflow to Active and share the form's production link.</li>
+  </ol>
+  <p>The <span class="mono">wa.me</span> link is the small trick that makes this work in real life: tap it in the alert email, and WhatsApp opens a chat with the lead, ready to reply.</p>
+
+  <div class="lesson-head"><span class="num">7.4</span><h3>The morning digest</h3></div>
+  <p>A second workflow catches anything that slipped:</p>
+  <ol>
+    <li><b>Schedule Trigger</b> — every weekday at 07:30.</li>
+    <li><b>Google Sheets</b> — Get row(s) from Leads, filtered to Status = New.</li>
+    <li><b>Filter</b> node — keep rows where Date is before today.</li>
+    <li><b>Aggregate</b> node — combine all items into one list.</li>
+    <li><b>Gmail</b> — one email: "3 leads still waiting", with each name, need and wa.me link.</li>
+  </ol>
+  <p>Change a lead's Status to Contacted when you reply. Anything you forget comes back the next morning, and keeps coming back until it's dealt with.</p>
+
+  <div class="lesson-head"><span class="num">7.5</span><h3>Where to put the form</h3></div>
+  <p>A form nobody sees catches nothing. Put the production link on your website's contact page, Google Business Profile, Instagram and Facebook bios, your WhatsApp catalogue, email signature and quick replies — and print a QR code for the counter, the van or the waiting room.</p>
+
+  <div class="exercise"><p class="label">Exercise · 3 hours</p>
+    <ol>
+      <li>Build the form workflow, with phone cleaning, append-or-update and the alert email.</li>
+      <li>Submit three test leads, including one duplicate phone number. Check there are only two rows.</li>
+      <li>Build the morning digest and run it by hand.</li>
+      <li>Put the form link in at least four places.</li>
+    </ol>
+  </div>
+  <h4>Module 7 checklist</h4>
+  <ul class="check"><li>The form saves leads to my Pipeline sheet with no duplicates.</li><li>I get an email with a WhatsApp link within seconds.</li><li>The morning digest lists anyone still waiting.</li><li>The form is live in at least four places.</li></ul>
+</section>
+
+<!-- MODULE 8 -->
+<section class="section">
+  <div class="band">
+    <p class="eyebrow">Module 8</p>
+    <h2>The follow-up engine</h2>
+    <p>The money is in the follow-up. This module makes sure every quote gets three polite nudges and a clean close.</p>
+  </div>
+
+  <div class="lesson-head"><span class="num">8.1</span><h3>The ladder</h3></div>
+  <table class="plain">
+    <thead><tr><th style="width:16%">When</th><th>Message</th><th style="width:24%">Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>Day 2</td><td>"Hi [name], did the quote come through clearly? Happy to answer any questions."</td><td>Catch confusion early</td></tr>
+      <tr><td>Day 5</td><td>"Just checking in on the quote for [job]. Would [day] suit you to start?"</td><td>Make yes easy</td></tr>
+      <tr><td>Day 10</td><td>"I'll close this quote on Friday so I can plan my schedule. Let me know if you'd still like to go ahead."</td><td>A respectful deadline</td></tr>
+      <tr><td>Day 14</td><td>Mark the quote Lost, with a reason. Stop.</td><td>A clean pipeline</td></tr>
+    </tbody>
+  </table>
+  <p>Three nudges is the sweet spot: enough to catch the busy, not enough to annoy. Always stop when they reply, book or say no.</p>
+
+  <div class="lesson-head"><span class="num">8.2</span><h3>Build it the reliable way</h3></div>
+  <p>You could use n8n's Wait node to pause for days, but long waits are fragile. The robust pattern is a <b>daily sweep</b>: once a day, look at every open quote and decide what it needs today.</p>
+  <ol>
+    <li>Add two columns to your Leads tab: <b>Quote date</b> and <b>Follow-ups sent</b> (a number, starting at 0).</li>
+    <li><b>Schedule Trigger</b> — weekdays at 09:00.</li>
+    <li><b>Google Sheets</b> — Get row(s) where Status = Quoted.</li>
+    <li><b>Code</b> node, with Mode set to <b>Run Once for All Items</b> — work out each quote's age in days and which step is due:
+      <pre>const today = DateTime.now().startOf('day');
+return $input.all().map(i => {
+  const age = Math.floor(today.diff(DateTime.fromISO(i.json['Quote date']), 'days').days);
+  const sent = Number(i.json['Follow-ups sent'] || 0);
+  let step = null;
+  if (sent === 0 &amp;&amp; age >= 2) step = 1;
+  else if (sent === 1 &amp;&amp; age >= 5) step = 2;
+  else if (sent === 2 &amp;&amp; age >= 10) step = 3;
+  else if (sent === 3 &amp;&amp; age >= 14) step = 'close';
+  return { json: { ...i.json, age, step } };
+}).filter(i => i.json.step !== null);</pre></li>
+    <li><b>Switch</b> node on <span class="mono">step</span>: routes 1, 2 and 3 to their messages, and "close" to an update that sets Status to Lost.</li>
+    <li>For each message route: send the message (Gmail now; WhatsApp after Module 11), then <b>Google Sheets → Update row</b> matching on Phone, adding 1 to Follow-ups sent.</li>
+  </ol>
+
+  <div class="lesson-head"><span class="num">8.3</span><h3>Not ready to message customers automatically?</h3></div>
+  <p>Many owners prefer the personal touch. Fine — make the workflow send the messages <b>to you</b> instead: one email at 09:00 listing today's follow-ups, each with the ready-written message and a wa.me link that opens WhatsApp with the text already filled in:</p>
+  <pre>https://wa.me/{{ $json.Phone }}?text={{ encodeURIComponent('Hi ' + $json.Name.split(' ')[0] + ', just checking in on the quote. Happy to answer any questions.') }}</pre>
+  <p>You tap, check, send. The system remembers; you keep the human voice.</p>
+  <div class="card"><p class="label">Mthembu Plumbing, three months later</p><p>Every quote now gets followed up. Of the roughly 9 quotes a month that used to go silent, 2–3 now turn into jobs — about R9,000–R13,500 of extra work a month, from a workflow that took one afternoon.</p></div>
+
+  <div class="exercise"><p class="label">Exercise · 2 hours</p>
+    <p>Add the two columns. Build the daily sweep. Create four test quotes dated 2, 5, 10 and 14 days ago, and run the workflow — each should trigger its correct step exactly once. Run it again: nothing should happen.</p>
+  </div>
+  <h4>Module 8 checklist</h4>
+  <ul class="check"><li>Quote date and Follow-ups sent columns added.</li><li>The daily sweep sends the right step, once.</li><li>Quotes close themselves at day 14.</li><li>I chose: automatic messages, or a daily list for me.</li></ul>
+</section>
+
+<!-- MODULE 9 -->
+<section class="section">
+  <div class="band">
+    <p class="eyebrow">Module 9</p>
+    <h2>Bookings and no-shows</h2>
+    <p>Most no-shows aren't rude — people forget. A reminder the day before, and a person calling the unconfirmed, fixes most of them.</p>
+  </div>
+
+  <div class="lesson-head"><span class="num">9.1</span><h3>Let customers book themselves</h3></div>
+  <p>A booking page lets customers pick an open slot instead of messaging back and forth. Options:</p>
+  <ul>
+    <li><b>Google Calendar appointment schedules</b> — free with a Google account, with more features on Google Workspace. Bookings land straight in your calendar.</li>
+    <li><b>Your industry's software</b> — practice-management and salon systems often include booking pages and reminders. If yours does, use it, and only automate what it doesn't do.</li>
+    <li><b>Calendly or similar</b> — international tools with free tiers.</li>
+  </ul>
+  <p>Put the booking link everywhere the form link went in Module 7, and in your /book quick reply.</p>
+
+  <div class="lesson-head"><span class="num">9.2</span><h3>The reminder workflow</h3></div>
+  <ol>
+    <li><b>Schedule Trigger</b> — every day at 08:00.</li>
+    <li><b>Google Calendar</b> — Event → Get many. Calendar: your bookings calendar. Return all. After: <span class="mono">{{ $today.plus({days: 1}).toISO() }}</span>. Before: <span class="mono">{{ $today.plus({days: 2}).toISO() }}</span>. That's every booking tomorrow.</li>
+    <li><b>Edit Fields</b> — pull out the customer's name, phone and email (from the event description or attendee), and the time: <span class="mono">{{ DateTime.fromISO($json.start.dateTime).toFormat('HH:mm') }}</span>.</li>
+    <li><b>Send the reminder</b> — by email now, or a WhatsApp utility template after Module 11: "Hi [name], a reminder of your appointment tomorrow at [time]. Reply 1 to confirm or 2 to reschedule."</li>
+    <li><b>Google Sheets → Append row</b> to a <b>Reminders</b> tab: date, name, phone, time, Sent, Confirmed (blank).</li>
+  </ol>
+  <p>Include the phone number in every calendar booking. If your booking page has a phone field, it goes into the event automatically; if not, add it to the description when you book by hand.</p>
+
+  <div class="lesson-head"><span class="num">9.3</span><h3>The rescue list</h3></div>
+  <p>A reminder alone isn't enough; a person calling the unconfirmed is what fills the gaps. Add a second workflow at 14:00 that reads the Reminders tab for tomorrow where Confirmed is blank, and sends the receptionist one list with names, times and wa.me links. Anyone who can't make it frees a slot you can still fill today — from a waiting list, a WhatsApp status, or the next caller.</p>
+
+  <div class="lesson-head"><span class="num">9.4</span><h3>Recall and rebooking</h3></div>
+  <p>Many businesses earn most of their money from repeat visits: six-monthly check-ups, monthly hair appointments, annual geyser services. Add a <b>Next due</b> column to your pipeline when a job is done. A weekly workflow finds everyone due in the next 14 days and sends a friendly "time for your check-up" message with the booking link. For Sunrise Dental this one workflow refills the diary in quiet months.</p>
+  <div class="card"><p class="label">What a no-show costs — your number</p><p>No-shows per month × average booking value. Sunrise Dental: 10 × R650 = <b>R6,500 a month</b>. If reminders and the rescue list halve it, that's R3,250 a month back — every month — from two workflows.</p></div>
+
+  <div class="exercise"><p class="label">Exercise · 2–3 hours</p>
+    <ol>
+      <li>Set up a booking page and share it.</li>
+      <li>Build the reminder workflow and the 14:00 rescue list.</li>
+      <li>Create three test bookings for tomorrow, with your own number and email, and run both workflows.</li>
+      <li>If repeat visits matter to you, add a Next due column and the recall workflow.</li>
+    </ol>
+  </div>
+  <h4>Module 9 checklist</h4>
+  <ul class="check"><li>Customers can book themselves.</li><li>Reminders go out the day before.</li><li>Unconfirmed bookings reach a person at 14:00.</li><li>Recall messages set up, if relevant.</li></ul>
+</section>
+
+<!-- MODULE 10 -->
+<section class="section">
+  <div class="band">
+    <p class="eyebrow">Module 10</p>
+    <h2>Get paid, get reviewed, get referred</h2>
+    <p>The three automations that turn finished work into cash, reputation and new customers.</p>
+  </div>
+
+  <div class="lesson-head"><span class="num">10.1</span><h3>Payment links</h3></div>
+  <p>A payment link turns "I'll pay later" into a thirty-second job on their phone. Yoco, PayFast and SnapScan all let you create links or payment requests for an amount; card payments arrive in your account, and you pay a fee per transaction. Use one link per invoice so you can see what's been paid.</p>
+
+  <div class="lesson-head"><span class="num">10.2</span><h3>Invoice reminders</h3></div>
+  <ol>
+    <li>Add an <b>Invoices</b> tab: Invoice number, Customer, Phone, Email, Amount, Due date, Payment link, Status (Unpaid / Paid), Reminders sent.</li>
+    <li>A daily sweep, the same shape as Module 8: get Unpaid invoices, work out days overdue, and send the right message.</li>
+  </ol>
+  <table class="plain">
+    <thead><tr><th style="width:18%">When</th><th>Message</th></tr></thead>
+    <tbody>
+      <tr><td>Due date</td><td>"Hi [name], a friendly reminder that invoice [number] for R[amount] is due today. Pay securely here: [link]. Thank you!"</td></tr>
+      <tr><td>3 days late</td><td>"Hi [name], invoice [number] for R[amount] is now 3 days overdue. Here's the link again: [link]. If there's a problem, just reply and we'll sort it out."</td></tr>
+      <tr><td>7 days late</td><td>Alert the owner instead of messaging again. A person should handle this conversation.</td></tr>
+    </tbody>
+  </table>
+  <p>Mark invoices Paid as money arrives. If your payment provider can notify a webhook when a payment succeeds, n8n can mark it Paid automatically — check your provider's documentation.</p>
+
+  <div class="lesson-head"><span class="num">10.3</span><h3>The reviews engine</h3></div>
+  <p>Google reviews are the cheapest marketing a local business has, and most happy customers will leave one if asked at the right moment, with one tap.</p>
+  <ol>
+    <li>In your Google Business Profile, find the option to <b>ask for reviews</b> and copy your review link.</li>
+    <li>When a job's Status changes to Won or Done, a daily workflow finds jobs completed yesterday and sends: "Thanks for choosing [business], [name]. If you were happy with us, a quick Google review helps a lot: [link]."</li>
+    <li>Add a <b>Review asked</b> column so nobody is asked twice.</li>
+  </ol>
+  <p class="note">Ask everyone, not only the customers you think are happy — filtering requests to positive customers ("review gating") breaks Google's policies. If someone is unhappy, they'll usually reply privately first, which gives you the chance to fix it.</p>
+
+  <div class="lesson-head"><span class="num">10.4</span><h3>The referral ask</h3></div>
+  <p>Seven days after a review request, send one more message to customers marked Won: "If you know anyone who needs [service], we'd love to look after them. Just share this number." Keep it simple. A referral reward — a discount on the next visit — works well if you can afford it, but the ask alone already works better than silence.</p>
+
+  <div class="exercise"><p class="label">Exercise · 2–3 hours</p>
+    <ol>
+      <li>Set up payment links with your provider.</li>
+      <li>Add the Invoices tab and build the reminder sweep.</li>
+      <li>Copy your Google review link and build the review workflow.</li>
+      <li>Add the referral message seven days later.</li>
+    </ol>
+  </div>
+  <h4>Module 10 checklist</h4>
+  <ul class="check"><li>Every invoice carries a payment link.</li><li>Unpaid invoices are reminded automatically, then escalated to me.</li><li>Every finished job gets one review request.</li><li>Customers are asked for referrals.</li></ul>
+</section>

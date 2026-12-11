@@ -1,0 +1,244 @@
+
+<!-- APPENDIX A -->
+<section class="section">
+  <div class="band">
+    <p class="eyebrow">Appendix A</p>
+    <h2>Message templates</h2>
+    <p>Copy, adapt to your voice, use. {{1}}, {{2}} are WhatsApp template placeholders.</p>
+  </div>
+
+  <h3>AI assistant system message</h3>
+  <pre>You are the WhatsApp assistant for [Business name], a [type of business] in [area], South Africa.
+
+Answer ONLY using the information under "BUSINESS INFORMATION" below.
+If the answer is not there, say: "Let me get a team member to confirm that for you,"
+then stop. Never guess prices, times, availability or policies.
+
+Hand over to a person when the customer asks for one, or mentions: a complaint,
+a refund, an emergency, cancelling, legal action, or anything about their health,
+their money or their legal situation. Never give medical, legal or financial advice.
+When you hand over, say who will reply and by when: [name], within [time].
+
+Style: friendly, short (under 70 words), South African English, plain words.
+End with one clear next step (a link, a question, or a hand-over).
+If the customer writes in another language, reply in that language if you can,
+and offer to continue in English.
+
+BUSINESS INFORMATION:
+[paste your knowledge sheet here]</pre>
+
+  <h3>Enquiries and leads</h3>
+  <table class="plain"><tbody>
+    <tr><td>1 · Instant acknowledgement</td><td>"Thanks {{1}} — we've got your enquiry about {{2}} and will reply within 2 working hours."</td></tr>
+    <tr><td>2 · Ask for details</td><td>"To help quickly, please send: your suburb, a short description, and a photo if possible."</td></tr>
+    <tr><td>3 · After hours</td><td>"We're closed now and reply from 08:00. To book straight away, use [link]."</td></tr>
+    <tr><td>4 · Missed call</td><td>"Sorry we missed your call — we're with a customer. How can we help? Reply here and we'll get back to you shortly."</td></tr>
+    <tr><td>5 · Lead gone quiet</td><td>"Hi {{1}}, just checking whether you still need help with {{2}}. Happy to assist whenever suits you."</td></tr>
+    <tr><td>6 · Waiting list</td><td>"We're fully booked that day, but I've added you to our waiting list and will message you if a slot opens."</td></tr>
+  </tbody></table>
+
+  <h3>Quotes</h3>
+  <table class="plain"><tbody>
+    <tr><td>7 · Quote sent</td><td>"Hi {{1}}, your quote for {{2}} is attached: R{{3}}, valid for 14 days. Any questions, just reply here."</td></tr>
+    <tr><td>8 · Day 2</td><td>"Did the quote come through clearly? Happy to answer any questions."</td></tr>
+    <tr><td>9 · Day 5</td><td>"Just checking in on the quote for {{2}}. Would {{3}} suit you to start?"</td></tr>
+    <tr><td>10 · Day 10</td><td>"I'll close this quote on Friday so I can plan my schedule. Let me know if you'd still like to go ahead."</td></tr>
+    <tr><td>11 · Accepted</td><td>"Wonderful — you're booked for {{2}}. A deposit of R{{3}} confirms the date: [link]."</td></tr>
+    <tr><td>12 · Lost, gracefully</td><td>"No problem at all, thanks for considering us. We're here if you ever need us."</td></tr>
+  </tbody></table>
+
+  <h3>Bookings</h3>
+  <table class="plain"><tbody>
+    <tr><td>13 · Confirmation</td><td>"You're booked for {{2}} at {{3}} at [place]. Need to change it? Reply here."</td></tr>
+    <tr><td>14 · Day-before reminder</td><td>"Hi {{1}}, a reminder of your appointment tomorrow at {{2}}. Reply 1 to confirm or 2 to reschedule."</td></tr>
+    <tr><td>15 · Same-day reminder</td><td>"See you at {{2}} today. Parking is [details]."</td></tr>
+    <tr><td>16 · Running late</td><td>"Sorry — we're running about {{2}} minutes late today. We'll see you as soon as possible."</td></tr>
+    <tr><td>17 · Missed appointment</td><td>"We missed you today, {{1}}. Would you like to rebook? Here are the next open times: [link]."</td></tr>
+    <tr><td>18 · Recall</td><td>"Hi {{1}}, it's time for your {{2}}. Book a time that suits you: [link]."</td></tr>
+  </tbody></table>
+
+  <h3>Payments</h3>
+  <table class="plain"><tbody>
+    <tr><td>19 · Invoice</td><td>"Hi {{1}}, invoice {{2}} for R{{3}} is attached. Pay securely here: {{4}}. Thank you!"</td></tr>
+    <tr><td>20 · Due today</td><td>"A friendly reminder that invoice {{2}} for R{{3}} is due today: {{4}}."</td></tr>
+    <tr><td>21 · Overdue</td><td>"Invoice {{2}} for R{{3}} is now {{4}} days overdue. Here's the link again: {{5}}. If there's a problem, just reply."</td></tr>
+    <tr><td>22 · Received</td><td>"Payment of R{{2}} received — thank you, {{1}}."</td></tr>
+  </tbody></table>
+
+  <h3>After the job</h3>
+  <table class="plain"><tbody>
+    <tr><td>23 · Thank you</td><td>"Thanks for choosing [business], {{1}}. If anything isn't right, reply here and we'll sort it."</td></tr>
+    <tr><td>24 · Review request</td><td>"If you were happy with us, a quick Google review helps a lot: [link]."</td></tr>
+    <tr><td>25 · Referral</td><td>"Know someone who needs [service]? Share this number — we'll look after them."</td></tr>
+    <tr><td>26 · Check-in</td><td>"Hi {{1}}, how is everything since our visit? Any issues, let us know."</td></tr>
+  </tbody></table>
+
+  <h3>Service and difficult moments</h3>
+  <table class="plain"><tbody>
+    <tr><td>27 · Complaint received</td><td>"Thank you for telling us, and I'm sorry. [Name] will call you by {{2}} to put it right."</td></tr>
+    <tr><td>28 · Hand-over</td><td>"I've passed this to {{2}}, who'll reply by {{3}}."</td></tr>
+    <tr><td>29 · Opt-out confirmed</td><td>"Done — you won't receive further messages from us. Thanks."</td></tr>
+    <tr><td>30 · Public holiday</td><td>"We're closed on {{2}} for the public holiday and back on {{3}}. Bookings: [link]."</td></tr>
+  </tbody></table>
+  <p class="note">Messages about something the customer started — their booking, quote or invoice — are usually Utility templates. Anything promotional is Marketing, costs more, and needs consent.</p>
+</section>
+
+<!-- APPENDIX B -->
+<section class="section">
+  <div class="band">
+    <p class="eyebrow">Appendix B</p>
+    <h2>Workflow recipes</h2>
+    <p>Ten workflows in the five-part pattern. The modules show how to build the core nodes.</p>
+  </div>
+  <table>
+    <thead><tr><th style="width:22%">Recipe</th><th style="width:20%">Trigger</th><th>Steps</th><th style="width:15%">Module</th></tr></thead>
+    <tbody>
+      <tr><td>Lead form to sheet and alert</td><td>Form submitted</td><td>Clean phone → Append or update row → Email owner with wa.me link → Email customer if email given</td><td>7</td></tr>
+      <tr><td>Morning lead digest</td><td>Weekdays 07:30</td><td>Get rows Status = New → Filter older than today → Aggregate → One email</td><td>7</td></tr>
+      <tr><td>Quote ladder</td><td>Weekdays 09:00</td><td>Get Quoted rows → Code: age and step → Switch → Send → Update follow-ups sent</td><td>8</td></tr>
+      <tr><td>Booking reminders</td><td>Daily 08:00</td><td>Calendar events tomorrow → Extract name, phone, time → Send reminder → Log to Reminders tab</td><td>9</td></tr>
+      <tr><td>Rescue list</td><td>Daily 14:00</td><td>Reminders for tomorrow with blank Confirmed → Email receptionist with wa.me links</td><td>9</td></tr>
+      <tr><td>Recall</td><td>Mondays 08:00</td><td>Rows with Next due in 14 days → Send recall with booking link → Mark recall sent</td><td>9</td></tr>
+      <tr><td>Invoice reminders</td><td>Daily 09:00</td><td>Unpaid invoices → Days overdue → Switch: due today, 3 days, 7 days → Send or alert owner → Update</td><td>10</td></tr>
+      <tr><td>Reviews and referrals</td><td>Daily 10:00</td><td>Jobs done yesterday without Review asked → Send review link → Mark; 7 days later → Referral message</td><td>10</td></tr>
+      <tr><td>AI assistant</td><td>Chat or WhatsApp message</td><td>AI Agent with model and memory → Reply → Log question and answer → Hand-over alert if needed</td><td>12</td></tr>
+      <tr><td>Error alerts</td><td>Any workflow fails</td><td>Error Trigger → Email workflow name, error and execution link</td><td>14</td></tr>
+    </tbody>
+  </table>
+  <h3>Three more worth building once the core works</h3>
+  <ul>
+    <li><b>Weekly report</b> — Mondays 07:00: count rows by status from each tab, append a row to Weekly, email the summary.</li>
+    <li><b>Birthday or anniversary message</b> — daily: find customers whose birthday is today (only with marketing consent), send a short greeting and an offer.</li>
+    <li><b>New Google review alert</b> — if your review tool or profile can notify you, forward each new review to WhatsApp, and reply to every one within a day.</li>
+  </ul>
+</section>
+
+<!-- APPENDIX C -->
+<section class="section">
+  <div class="band">
+    <p class="eyebrow">Appendix C</p>
+    <h2>Prompt library</h2>
+    <p>Thirty prompts for daily admin. Use them inside your Claude Project so they already know your business.</p>
+  </div>
+  <h3>Customers</h3>
+  <ol>
+    <li>"Draft a reply to this WhatsApp message using our information. If the answer isn't in our information, say a person will confirm. Message: [paste]."</li>
+    <li>"Rewrite this reply to sound warmer and shorter, without changing the facts: [paste]."</li>
+    <li>"A customer is upset: [paste]. Write a calm reply that acknowledges, takes responsibility where it's ours, and offers a specific fix."</li>
+    <li>"Turn our 20 most common questions into clear question-and-answer pairs for our FAQ."</li>
+    <li>"What questions would a customer have after reading this quote? [paste]"</li>
+    <li>"Translate this message into isiZulu, keeping it polite and simple: [paste]. Flag anything I should check with a native speaker."</li>
+  </ol>
+  <h3>Sales and money</h3>
+  <ol start="7">
+    <li>"Write three follow-up messages for a quote sent [days] ago for [job], each shorter than the last."</li>
+    <li>"Write a polite payment reminder for invoice [number], R[amount], [days] overdue, with this link: [link]."</li>
+    <li>"Help me price [service]. My costs are [list]; competitors charge [range]. Give me three price options with the reasoning."</li>
+    <li>"Write a one-page proposal for [client] for [job], with scope, price, timeline and what's not included."</li>
+    <li>"Give me five ideas to fill quiet weekdays at a [type of business], with likely cost and risk for each."</li>
+    <li>"Review my price list for anything confusing or missing: [paste]."</li>
+  </ol>
+  <h3>Marketing</h3>
+  <ol start="13">
+    <li>"Turn this customer result into three short social posts — no exaggeration, no fake urgency: [details]."</li>
+    <li>"Write a Google Business Profile description for us, under 750 characters."</li>
+    <li>"Write five Google Business Profile posts for this month: one offer, one tip, one behind-the-scenes, one review highlight, one reminder."</li>
+    <li>"Write a short monthly email to past customers with one useful tip and one offer."</li>
+    <li>"Write a reply to this Google review: [paste]. Thank them by name, mention something specific, keep it short."</li>
+    <li>"Suggest ten local partnerships for a [type of business] in [area], and the first message I'd send each."</li>
+  </ol>
+  <h3>Team and operations</h3>
+  <ol start="19">
+    <li>"Turn these voice-note instructions into a step-by-step procedure a new staff member can follow: [transcript]."</li>
+    <li>"Write a job advert for a [role] in [area], R[salary] per month, [hours]."</li>
+    <li>"Create a first-week onboarding checklist for a new receptionist."</li>
+    <li>"Write a short, kind message to staff about [change], explaining why."</li>
+    <li>"Summarise this email thread into: the decision needed, the options, and who decides: [paste]."</li>
+    <li>"What should I ask for in a negotiation with [supplier] about [item]? What's reasonable?"</li>
+  </ol>
+  <h3>Automation helpers</h3>
+  <ol start="25">
+    <li>"I'm building an n8n workflow that [does X]. At [node] I get this error: [paste]. What are the likely causes and what should I check first?"</li>
+    <li>"Write an n8n expression that [turns X into Y], for a field called [name]."</li>
+    <li>"Write a WhatsApp utility template for [purpose] that Meta is likely to approve. Use {{1}} placeholders."</li>
+    <li>"Here is my automation plan in five parts: [paste]. What could go wrong that I haven't planned for?"</li>
+    <li>"Write a Google Sheets formula that [counts/sums/lists] [what], using columns [list]."</li>
+    <li>"Here are 25 questions customers asked my assistant and its answers: [paste]. Which answers are wrong, invented or should have been handed to a person?"</li>
+  </ol>
+</section>
+
+<!-- APPENDIX D -->
+<section class="section">
+  <div class="band">
+    <p class="eyebrow">Appendix D</p>
+    <h2>Worksheets</h2>
+    <p>Print these, or copy them into a sheet.</p>
+  </div>
+  <h3>Automation plan — one per workflow</h3>
+  <table class="plain"><tbody>
+    <tr><td style="width:24%">Workflow name</td><td><div class="write"></div></td></tr>
+    <tr><td>Leak it fixes, in rand</td><td><div class="write"></div></td></tr>
+    <tr><td>Trigger</td><td><div class="write"></div></td></tr>
+    <tr><td>Decision</td><td><div class="write"></div></td></tr>
+    <tr><td>Action</td><td><div class="write"></div></td></tr>
+    <tr><td>Owner</td><td><div class="write"></div></td></tr>
+    <tr><td>Result to measure</td><td><div class="write"></div></td></tr>
+    <tr><td>What could go wrong</td><td><div class="write"></div><div class="write"></div></td></tr>
+  </tbody></table>
+
+  <h3>AI assistant test sheet</h3>
+  <table class="plain">
+    <thead><tr><th style="width:5%">#</th><th>Question</th><th style="width:30%">Result: correct · wrong · invented · hand-over</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><div class="write"></div></td><td></td></tr>
+      <tr><td>2</td><td><div class="write"></div></td><td></td></tr>
+      <tr><td>3</td><td><div class="write"></div></td><td></td></tr>
+      <tr><td>4</td><td><div class="write"></div></td><td></td></tr>
+      <tr><td>5</td><td><div class="write"></div></td><td></td></tr>
+      <tr><td>6</td><td><div class="write"></div></td><td></td></tr>
+      <tr><td>7</td><td><div class="write"></div></td><td></td></tr>
+      <tr><td>8</td><td><div class="write"></div></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Monthly return</h3>
+  <table class="plain"><tbody>
+    <tr><td style="width:50%">Extra jobs won × average job</td><td>R</td></tr>
+    <tr><td>No-shows prevented × average booking</td><td>R</td></tr>
+    <tr><td>Hours saved × hourly worth</td><td>R</td></tr>
+    <tr><td>Minus tools, messages and AI costs</td><td>– R</td></tr>
+    <tr><td><b>Monthly return</b></td><td><b>R</b></td></tr>
+  </tbody></table>
+</section>
+
+<!-- APPENDIX E -->
+<section class="section">
+  <div class="band">
+    <p class="eyebrow">Appendix E</p>
+    <h2>Glossary</h2>
+  </div>
+  <table class="plain"><tbody>
+    <tr><td style="width:24%">API</td><td>A way for one piece of software to talk to another. An "API key" is the password that allows it.</td></tr>
+    <tr><td>Automation</td><td>A task that runs by itself when something happens or at a set time.</td></tr>
+    <tr><td>Credential</td><td>A saved login n8n uses to connect to an app, such as Google or WhatsApp.</td></tr>
+    <tr><td>Execution</td><td>One run of an n8n workflow, saved so you can inspect it.</td></tr>
+    <tr><td>Expression</td><td>A small formula in double curly braces that uses data from earlier nodes.</td></tr>
+    <tr><td>Knowledge sheet</td><td>Your business information, written as questions and answers, that the AI assistant answers from.</td></tr>
+    <tr><td>Message template</td><td>A WhatsApp message pre-approved by Meta, needed to message customers outside the 24-hour window.</td></tr>
+    <tr><td>Node</td><td>One step in an n8n workflow.</td></tr>
+    <tr><td>Operator</td><td>Under POPIA, someone who processes personal information on your behalf.</td></tr>
+    <tr><td>Pipeline</td><td>The list of every enquiry and where it stands, from new to won or lost.</td></tr>
+    <tr><td>Production URL</td><td>The live address of a form or webhook, as opposed to the test address.</td></tr>
+    <tr><td>System message</td><td>The standing instructions an AI assistant follows in every conversation.</td></tr>
+    <tr><td>Trigger</td><td>What starts a workflow: a form, a message, a time of day.</td></tr>
+    <tr><td>Utility message</td><td>A WhatsApp message about something the customer started — a booking, order or invoice.</td></tr>
+    <tr><td>Vector store</td><td>A database that lets an AI find relevant passages in large amounts of text.</td></tr>
+    <tr><td>Webhook</td><td>An address that another app calls to send data into a workflow the moment something happens.</td></tr>
+    <tr><td>24-hour window</td><td>The time after a customer's last message during which you can reply freely on the WhatsApp Platform.</td></tr>
+  </tbody></table>
+
+  <p class="note" style="margin-top:10mm">This course is general guidance, not legal, tax or professional advice. Confirm POPIA questions with the Information Regulator or a legal adviser, and check WhatsApp, AI and software prices with each provider before you budget — they change. Product names belong to their owners; KenganAutomations is not affiliated with Meta, Anthropic, Google or n8n. © KenganAutomations. This course is licensed to the buyer for use in their own business. Please don't share or resell it.</p>
+</section>
+
+</body>
+</html>

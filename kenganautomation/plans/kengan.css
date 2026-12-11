@@ -1,0 +1,127 @@
+/* KenganAutomations print system — A4, flowing content (no fixed-height pages, so
+   nothing can clip), navy section bands, cyan accent. Matches the YouTube growth
+   plan's look: #143656 navy, #2FB4E3 cyan, #EEF5F9 cards, Arial. */
+
+:root {
+  --navy: #143656;
+  --navy-2: #0E2740;
+  --cyan: #2FB4E3;
+  --amber: #F2A93B;
+  --ink: #1C2733;
+  --muted: #5B6B7B;
+  --card: #EEF5F9;
+  --line: #D8E3EA;
+  --zebra: #F5F9FB;
+}
+
+@page {
+  size: A4;
+  margin: 16mm 15mm 18mm;
+  /* Each document overrides this label in its own <style> block. */
+  @bottom-left { content: "KenganAutomations"; font: 8pt Arial, sans-serif; color: #7A8896; }
+  @bottom-right { content: counter(page); font: bold 8pt Arial, sans-serif; color: #143656; }
+}
+@page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Arial, Helvetica, sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.5;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+
+/* ---------- cover ---------- */
+.cover {
+  page: cover; break-after: page; position: relative; width: 210mm; height: 297mm; overflow: hidden;
+  background: var(--navy-2); color: #fff;
+}
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+.cover .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,39,64,.92) 0%, rgba(14,39,64,.55) 45%, rgba(14,39,64,.95) 100%); }
+.cover .in { position: absolute; inset: 22mm 18mm; display: flex; flex-direction: column; }
+.cover .brand { font-weight: 800; letter-spacing: .02em; font-size: 13pt; }
+.cover .brand b { color: var(--cyan); }
+.cover .kick { margin-top: 48mm; color: var(--cyan); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; font-size: 9.5pt; }
+.cover h1 { font-size: 34pt; line-height: 1.06; margin: 5mm 0 6mm; letter-spacing: -.01em; }
+.cover .sub { font-size: 12.5pt; line-height: 1.5; color: #D6E4EE; max-width: 150mm; }
+.cover .meta { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.cover .meta div { border-top: 2px solid var(--cyan); padding-top: 3mm; }
+.cover .meta strong { display: block; font-size: 15pt; }
+.cover .meta span { font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: #A9C2D4; }
+
+/* ---------- sections ---------- */
+.section { break-before: page; }
+.band {
+  background: var(--navy); color: #fff; padding: 8mm 9mm 7mm; margin: 0 0 6mm; border-radius: 2mm;
+  break-after: avoid;
+}
+.band .eyebrow { color: var(--cyan); font-size: 8.5pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 2mm; }
+.band h2 { font-size: 22pt; line-height: 1.12; margin: 0; }
+.band p { margin: 2.5mm 0 0; color: #CFDEEA; font-size: 10.5pt; }
+
+h3 { color: var(--navy); font-size: 13pt; margin: 6mm 0 2.5mm; break-after: avoid; }
+h4 { color: var(--navy); font-size: 10.5pt; margin: 4mm 0 1.5mm; text-transform: uppercase; letter-spacing: .08em; break-after: avoid; }
+p { margin: 0 0 2.6mm; }
+.lede { font-size: 11.5pt; line-height: 1.55; }
+.muted, .note { color: var(--muted); }
+.note { font-size: 8.6pt; line-height: 1.45; }
+ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin: 0 0 1.4mm; }
+ul li::marker { color: var(--cyan); }
+ol li::marker { color: var(--navy); font-weight: 700; }
+b, strong { color: var(--navy-2); }
+code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; background: #EEF2F5; padding: .3mm 1.2mm; border-radius: 1mm; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; background: #0F2235; color: #DDEAF3; padding: 3.5mm 4mm; border-radius: 2mm; white-space: pre-wrap; break-inside: avoid; margin: 0 0 3mm; }
+
+/* ---------- blocks ---------- */
+.card { background: var(--card); border-radius: 2mm; padding: 4mm 5mm; margin: 0 0 3.5mm; break-inside: avoid; }
+.card .label { font-size: 8pt; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); margin: 0 0 1.5mm; }
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+.callout { border-left: 3px solid var(--amber); background: #FFF7EA; padding: 3.5mm 4.5mm; border-radius: 0 2mm 2mm 0; margin: 0 0 3.5mm; break-inside: avoid; }
+.callout .label { font-size: 8pt; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #9A5B00; margin: 0 0 1mm; }
+.callout p:last-child { margin-bottom: 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+.grid2 > *, .grid3 > * { margin-bottom: 0; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 0 0 4mm; break-inside: avoid; }
+.stat { border: 1px solid var(--line); border-radius: 2mm; padding: 3mm 3.5mm; }
+.stat strong { display: block; font-size: 15pt; color: var(--navy); }
+.stat span { font-size: 7.6pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- tables ---------- */
+table { width: 100%; border-collapse: collapse; margin: 0 0 4mm; font-size: 9pt; }
+thead { display: table-header-group; }
+th { background: var(--navy); color: #fff; text-align: left; font-weight: 700; padding: 2mm 2.4mm; font-size: 8.4pt; }
+td { padding: 1.8mm 2.4mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) td { background: var(--zebra); }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tr.total td { background: #E3EDF3 !important; font-weight: 800; color: var(--navy-2); }
+td:first-child { font-weight: 700; color: var(--navy-2); }
+table.plain td:first-child { font-weight: 400; color: var(--ink); }
+
+/* ---------- lesson / exercise (course) ---------- */
+.lesson { margin: 0 0 4mm; }
+.lesson-head { display: flex; gap: 3mm; align-items: baseline; border-bottom: 2px solid var(--cyan); padding-bottom: 1.5mm; margin: 6mm 0 3mm; break-after: avoid; }
+.lesson-head .num { font-weight: 800; color: var(--cyan); font-size: 11pt; }
+.lesson-head h3 { margin: 0; }
+.exercise { border: 1.5px dashed var(--cyan); border-radius: 2mm; padding: 3.5mm 4.5mm; margin: 0 0 3.5mm; break-inside: avoid; }
+.exercise .label { font-size: 8pt; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #12819F; margin: 0 0 1.5mm; }
+.check li { list-style: none; position: relative; padding-left: 5mm; }
+.check { padding-left: 0; }
+.check li::before { content: ""; position: absolute; left: 0; top: 1.1mm; width: 3mm; height: 3mm; border: 1.3px solid var(--navy); border-radius: .6mm; }
+.write { border-bottom: 1px solid #9FB3C2; height: 7mm; margin: 0 0 1mm; }
+.sources { font-size: 8.2pt; color: var(--muted); }
+.sources li { margin-bottom: 1mm; }
+a { color: #0F6E92; text-decoration: none; }
+
+/* Cover text stays white: the global b/strong colour is for body copy only. */
+.cover strong, .cover b { color: #fff; }
+.cover .brand b { color: var(--cyan); }
+
+/* Never strand one or two lines at the top or bottom of a page. */
+p, li { orphans: 3; widows: 3; }
+.check { break-inside: avoid; }
+
+/* Denser tables for long parts lists. */
+table.compact td { padding: 1.3mm 2mm; font-size: 8.5pt; }
+table.compact th { padding: 1.6mm 2mm; }
